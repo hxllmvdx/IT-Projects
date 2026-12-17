@@ -12,7 +12,7 @@
 
 ## Сборка
 
-Нужны CMake 3.22+, компилятор C++20 и Ninja. CMake скачает зафиксированную версию JUCE. Если копия JUCE уже есть локально, передай `-DFETCHCONTENT_SOURCE_DIR_JUCE=/путь/к/JUCE` при конфигурации.
+Нужны CMake 3.24+ и компилятор C++20. Для команд macOS ниже также нужен Ninja. CMake скачает зафиксированную версию JUCE. Если копия JUCE уже есть локально, передай `-DFETCHCONTENT_SOURCE_DIR_JUCE=/путь/к/JUCE` при конфигурации.
 
 ### macOS
 
@@ -27,14 +27,14 @@ cmake --build build --target Breadboard_VST3
 
 ### Windows x64
 
-Запусти **x64 Native Tools Command Prompt for Visual Studio** с установленными MSVC и Windows SDK:
+Установи Visual Studio 2022 или Build Tools 2022 с MSVC и Windows SDK. В PowerShell из корня проекта выполни команды
 
-```bat
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build --target Breadboard_VST3
+```powershell
+cmake --preset windows-x64
+cmake --build --preset windows-x64
 ```
 
-Скопируй папку `build\Breadboard_artefacts\Release\VST3\Breadboard.vst3` целиком в `C:\Program Files\Common Files\VST3` и обнови список плагинов. В FL Studio открой **Options → Manage plugins → Find installed plugins**. В REAPER сканирование VST находится в **Preferences → Plug-ins → VST**.
+Скопируй папку `build\msvc\Breadboard_artefacts\Release\VST3\Breadboard.vst3` целиком в `C:\Program Files\Common Files\VST3` и обнови список плагинов. В FL Studio открой **Options → Manage plugins → Find installed plugins**. В REAPER сканирование VST находится в **Preferences → Plug-ins → VST**.
 
 ## Проверка на слух
 
